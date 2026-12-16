@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un regalo para Thalia 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#F8F0FF;min-height:100vh;text-align:center;overflow-x:hidden;font-family:'Poppins',sans-serif;position:relative}
+  body::before{content:"";position:fixed;inset:0;background-image:url('cuerpo.jpg');background-size:cover;background-position:center;opacity:0.10;filter:blur(1px) hue-rotate(250deg);z-index:-1}
+  .logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;padding:22px 0 5px;color:#5A189A}
+  .logo span{color:#9D4EDD}
+  #page1{padding:10px 15px}
+  .card{background:white;max-width:420px;margin:18px auto;padding:38px 20px;border-radius:22px;box-shadow:0 10px 40px rgba(123,44,191,.15);border:1px solid #E8D5FF}
+  .card .small{font-size:11px;letter-spacing:4px;color:#B089D6;text-transform:uppercase}
+  .card .to{font-size:13px;letter-spacing:3px;color:#AAA;margin-top:22px}
+  .card h1{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;margin:5px 0;color:#5A189A}
+  .line{width:70px;height:2px;background:linear-gradient(90deg,transparent,#9D4EDD,transparent);margin:18px auto}
+  .from{font-size:18px;color:#7B2CBF}
+  .frase{font-family:'Playfair Display',serif;font-style:italic;color:#9D6BC0;margin-top:20px;font-size:16px}
+  #pageCorazon{display:none;padding:40px 15px;min-height:100vh;position:relative}
+  #canvasVenas{position:fixed;inset:0;pointer-events:none;z-index:1}
+  .heart-grande{position:relative;z-index:2;width:220px;height:200px;margin:60px auto 30px;cursor:pointer;filter:drop-shadow(0 10px 25px rgba(123,44,191,.35))}
+  .heart-grande.latido{animation:latido .5s ease}
+  @keyframes latido{0%{transform:scale(1)}30%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .texto-tap{position:relative;z-index:2;color:#9D6BC0;font-size:14px;margin-top:20px}
+  .porcentaje{position:relative;z-index:2;font-weight:600;color:#7B2CBF;margin-top:8px;font-size:15px}
+  .barra{width:200px;height:6px;background:#E8D5FF;border-radius:20px;margin:14px auto 0;overflow:hidden}
+  .barra-fill{height:100%;width:0%;background:linear-gradient(90deg,#7B2CBF,#C77DFF,#FF8A5C);transition:width .4s;border-radius:20px}
+  #page2{display:none;padding:30px 20px;max-width:700px;margin:auto}
+  .seccion{background:white;border-radius:20px;padding:22px;margin:12px 0;text-align:left;box-shadow:0 5px 20px rgba(123,44,191,.10);border:1px solid #F0E0FF}
+  .seccion h3{font-family:'Playfair Display',serif;color:#5A189A}
+  .seccion p{color:#7A5A9A}
+  .btn{display:inline-block;background:linear-gradient(90deg,#7B2CBF,#9D4EDD);color:white;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:600;margin-top:10px;box-shadow:0 8px 20px rgba(123,44,191,.3)}
+  .btn-moradito{background:linear-gradient(90deg,#7B2CBF,#9D4EDD);color:white;border:none;padding:14px 30px;border-radius:30px;font-weight:600;font-size:16px;cursor:pointer;margin-top:10px;box-shadow:0 10px 25px rgba(123,44,191,.35)}
+  .foto-principal{width:100%;border-radius:18px;margin:15px 0;box-shadow:0 12px 30px rgba(123,44,191,.2);display:block}
+  .miniatura-musica{position:relative;width:100%;border-radius:16px;overflow:hidden;cursor:pointer;display:block;margin:15px 0;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+  .miniatura-musica img{width:100%;display:block}
+  .play-boton{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;background:#7B2CBF;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:30px;box-shadow:0 0 25px rgba(123,44,191,.7)}
+  .carta{font-family:'Playfair Display',serif;font-style:italic;text-align:center;font-size:17px;line-height:1.9;color:#5A189A;padding:10px 5px}
+  .carta b{color:#7B2CBF;font-style:normal}
+  .carta .estrofa{margin-bottom:18px}
+</style>
+</head>
+<body>
+
+<div id="page1">
+  <div class="logo">Con<span>QR</span>iño<small>®</small></div>
+  <div class="card">
+    <p class="small">You have a gift</p>
+    <p class="to">TO</p>
+    <h1>Thalia</h1>
+    <div class="line"></div>
+    <p class="from">From Yordani 💜</p>
+    <p class="frase">"Seis años después, sigo eligiéndote cada día."</p>
+  </div>
+  <button onclick="irAlCorazon()" class="btn-moradito">Abrir mi regalo 💜</button>
+</div>
+
+<div id="pageCorazon">
+  <canvas id="canvasVenas"></canvas>
+  <div class="heart-grande" id="corazon" onclick="tocarCorazon()">
+    <svg viewBox="0 0 200 180" width="100%" height="100%">
+      <defs>
+        <clipPath id="clipCorazon"><path d="M100 165 C60 130 15 95 15 55 C15 25 40 8 65 8 C82 8 95 18 100 32 C105 18 118 8 135 8 C160 8 185 25 185 55 C185 95 140 130 100 165Z"/></clipPath>
+        <linearGradient id="gradMorado" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#5A189A"/><stop offset="55%" stop-color="#9D4EDD"/><stop offset="100%" stop-color="#C77DFF"/></linearGradient>
+      </defs>
+      <path d="M100 165 C60 130 15 95 15 55 C15 25 40 8 65 8 C82 8 95 18 100 32 C105 18 118 8 135 8 C160 8 185 25 185 55 C185 95 140 130 100 165Z" fill="none" stroke="#7B2CBF" stroke-width="2.5"/>
+      <g clip-path="url(#clipCorazon)"><rect id="relleno" x="0" y="180" width="200" height="180" fill="url(#gradMorado)"/></g>
+    </svg>
+  </div>
+  <p class="texto-tap">Every tap opens a little piece of the memory.</p>
+  <div class="barra"><div class="barra-fill" id="barraFill"></div></div>
+  <p class="porcentaje" id="contador">0% llenado</p>
+</div>
+
+<div id="page2">
+  <div class="logo">Con<span>QR</span>iño<small>®</small></div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:#5A189A">¡Lo lograste, Thalia! 💜</h2>
+  <p style="color:#9D6BC0">Mi corazón ya es todo tuyo.</p>
+
+  <div class="seccion" style="text-align:center">
+    <h3>🎵 Nuestra canción</h3>
+    <p style="font-size:14px">Toca play, esta es para ti, Thalia 💜</p>
+    <a class="miniatura-musica" href="https://www.youtube.com/watch?v=KuY1JGYYXCw&list=RDKuY1JGYYXCw&start_radio=1" target="_blank">
+      <img src="https://i.ytimg.com/vi/KuY1JGYYXCw/hqdefault.jpg" alt="Nuestra canción">
+      <span class="play-boton">▶</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=KuY1JGYYXCw&list=RDKuY1JGYYXCw&start_radio=1" target="_blank" class="btn">▶ Escuchar en YouTube</a>
+    <p style="font-size:12px;color:#AAA;margin-top:8px">De Yordani para Thalia 💌</p>
+  </div>
+
+  <div class="seccion" style="text-align:center">
+    <h3>📸 Momentos que no se borran</h3>
+    <p style="font-size:14px">Nosotros, siempre nosotros 💜</p>
+    <img src="foto.jpg" alt="Thalia y Yordani" class="foto-principal" onerror="this.style.display='none';document.getElementById('avisoFoto').style.display='block'">
+    <p id="avisoFoto" style="display:none;background:#F0E0FF;padding:12px;border-radius:12px;color:#5A189A;font-size:13px">⚠️ No encontré la foto. Revisa que se llame <b>foto.jpg</b> y esté en el Escritorio al lado del HTML.</p>
+    <p style="font-style:italic;color:#9D6BC0;font-family:'Playfair Display',serif">"Contigo, hasta el cielo se ve más bonito."</p>
+    <p style="font-size:12px;color:#AAA">Thalia & Yordani • 6 años juntos</p>
+  </div>
+
+  <div class="seccion" style="text-align:center">
+    <h3>💌 Mi carta para ti</h3>
+    <p style="font-size:13px;color:#B089D6;margin-bottom:10px">Para mi Thalia, con todo mi amor</p>
+    <div class="carta">
+      <div class="estrofa">
+        COMO PODER EXPLICARTE, SIN DECIR MUCHAS PALABRAS<br>
+        QUE ERES PARTE DE MI VIDA, LA QUE AMA TODA MI ALMA<br>
+        ERES MUJER VIRTUOSA QUE EDIFICA BIEN SU CASA<br>
+        QUE AMA CON BRAVURA Y DEFIENDE SIN CENSURA
+      </div>
+      <div class="estrofa">
+        Y A PESAR DE LAS PENAS, LAS DISTANCIAS Y LAS BATALLAS<br>
+        SUPERASTE CADA PRUEBA CREYENDO EN SU PALABRA<br>
+        ERES DIGNA DE ADMIRAR Y POR TODOS ELOGIAR
+      </div>
+      <div class="estrofa">
+        PERO HOY DIGO SIN PENAS, QUE ERES MI GRAN AMADA<br>
+        QUE TE AMO DE VERDAD, Y NUNCA TE VOY A DEJAR<br>
+        JUNTOS PARA EL 27, CON DIOS VAMOS A ESTAR<br>
+        TÚ, YO Y ESA PERRITA QUE MANCHITA LE PONDRÁ
+      </div>
+      <div class="estrofa">
+        LEVANTAREMOS TODO UN IMPERIO CON CRISTO EN LA VANGUARDIA<br>
+        YA SEA CON LOS EQUIPOS, CON YOGURT O CON LOS PANES<br>
+        VENDIENDO EL HOSPITAL O VENDIENDO LA PARAFINA<br>
+        SOLO SÉ QUE SEA A TU LADO Y PARA TODA UNA VIDA
+      </div>
+      <p style="margin-top:20px;font-style:normal;font-family:'Poppins'"><b>- Yordani 💜</b></p>
+    </div>
+  </div>
+
+  <div class="seccion"><h3>🎁 Sorpresa final</h3><p>Aquí va tu sorpresa final para Thalia</p></div>
+</div>
+
+<script>
+const canvas = document.getElementById('canvasVenas');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+let progreso = 0; let ramas = []; let puntos = [];
+function irAlCorazon(){ document.getElementById('page1').style.display='none'; document.getElementById('pageCorazon').style.display='block'; window.scrollTo(0,0); }
+function centroCorazon(){ const r = document.getElementById('corazon').getBoundingClientRect(); return {x: r.left + r.width/2, y: r.top + r.height/2}; }
+function dibujarVenas(){ ctx.clearRect(0,0,canvas.width,canvas.height); ctx.lineCap='round'; ctx.shadowBlur=8; ctx.shadowColor='rgba(123,44,191,0.6)'; ramas.forEach(ram=>{ ctx.strokeStyle=ram.color; ctx.lineWidth=ram.grosor; ctx.beginPath(); ctx.moveTo(ram.x1,ram.y1); ctx.quadraticCurveTo((ram.x1+ram.x2)/2+ram.curva,(ram.y1+ram.y2)/2-ram.curva,ram.x2,ram.y2); ctx.stroke(); }); ctx.shadowBlur=0; }
+function tocarCorazon(){
+  const c = centroCorazon(); progreso += 12.5; if(progreso>100) progreso=100;
+  let alto = 180 * (progreso/100);
+  document.getElementById('relleno').setAttribute('y', 180 - alto);
+  document.getElementById('relleno').setAttribute('height', alto);
+  document.getElementById('barraFill').style.width = progreso + '%';
+  document.getElementById('contador').innerText = Math.round(progreso) + '% llenado';
+  let h=document.getElementById('corazon'); h.classList.remove('latido'); void h.offsetWidth; h.classList.add('latido');
+  if(puntos.length===0){ for(let i=0;i<6;i++){ let ang=(Math.PI*2/6)*i+Math.random()*0.3; puntos.push({x:c.x,y:c.y,ang:ang}); } }
+  let nuevos=[]; puntos.forEach(p=>{ for(let k=0;k<1;k++){ let na=p.ang+(Math.random()-0.5)*0.8; let largo=40+Math.random()*55; let nx=p.x+Math.cos(na)*largo; let ny=p.y+Math.sin(na)*largo; nx=Math.max(10,Math.min(window.innerWidth-10,nx)); ny=Math.max(10,Math.min(window.innerHeight-10,ny)); let esMorado=Math.random()>0.45; ramas.push({x1:p.x,y1:p.y,x2:nx,y2:ny,curva:(Math.random()-0.5)*35,grosor:2.2,color: esMorado ? '#9D4EDD' : '#2A8FFF'}); nuevos.push({x:nx,y:ny,ang:na}); }}); puntos=nuevos; dibujarVenas();
+  if(progreso>=100){ setTimeout(()=>{ document.getElementById('pageCorazon').style.display='none'; document.getElementById('page2').style.display='block'; window.scrollTo(0,0); },800); }
+}
+</script>
+</body>
+</html>
